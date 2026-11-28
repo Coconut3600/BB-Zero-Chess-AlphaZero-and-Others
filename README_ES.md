@@ -42,13 +42,13 @@ En lugar de construir un motor desde cero para cada juego, BB-Zero reutiliza el 
 ## Vistas Previas de la Interfaz (GUI)
 
 ### Ajedrez (Chess)
-![BB-Zero Chess](images/chess.png)
+![BB-Zero Chess](chess.png)
 
 ### Damas Internacionales (10×10)
-![BB-Zero Damas Internacionales](images/damas_internacionales.png)
+![BB-Zero Damas Internacionales](dinter.png)
 
 ### Othello / Reversi
-![BB-Zero Othello](images/othello.png)
+![BB-Zero Othello](reversi.png)
 
 ---
 
