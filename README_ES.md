@@ -19,7 +19,7 @@ Este proyecto comenzó con **BB-Zero para Damas Españolas** ([ver repositorio o
 En lugar de construir un motor desde cero para cada juego, BB-Zero reutiliza el mismo núcleo de búsqueda y entrenamiento, cambiando únicamente las reglas específicas de cada tablero:
 
 * **Motor Híbrido C++ / Python:** Generación rápida de partidas en C++ con *bitboards* combinada con entrenamiento en GPU (FP16).
-* **Árbol de Búsqueda Persistente `tt3` (SoA):** Diseño de memoria inspirado en *Structure of Arrays* que recicla memoria y escala a **512+ workers simultáneos** en una RTX 4060 (16 GB RAM).
+* **Árbol de Búsqueda Persistente `tt3`:** Diseño propio de memoria desarrollado de forma independiente (similar a *Structure of Arrays*) que recicla memoria y escala a **512+ workers simultáneos** en una RTX 4060 (16 GB RAM).
 * **Dos Tamaños de Red:** **Chica (6×128)** para alto volumen de partidas y pruebas rápidas, y **Grande (10×192)** para máxima fuerza de juego.
 * **Self-Play a Largo Plazo:** Ciclos automáticos de entrenamiento con ventana deslizante (*sliding window*) diseñados para correr 24/7 durante semanas con respaldos automáticos.
 
