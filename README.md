@@ -1,43 +1,45 @@
 # BB-Zero: Chess AlphaZero & Others
 
-**BB-Zero** has evolved from a single-game engine into a **Universal AlphaZero-Style Console** powered by a modular cartridge architecture. Using a single pure reinforcement learning pipeline (PUCT, MCTS, Dirichlet noise, and heuristic-free self-play), it can now train and play multiple classic board games on consumer hardware.
+**BB-Zero** is a multi-game, AlphaZero-style engine built around a shared pure reinforcement learning pipeline (PUCT, MCTS, Dirichlet noise, and self-play with no heuristics). 
 
-The goal of this new phase is ambitious: **bringing the BB-Zero architecture to Chess to challenge Stockfish**, while also testing its strength against the world's top benchmark engines across several other board games.
+The purpose of this project is straightforward: **train neural networks for weeks through continuous self-play** across several classic board games—including **Chess**—to see if they can challenge and defeat some of the strongest engines in the world, such as **Stockfish**.
 
----
-
-## The Origin & Top Priority: Spanish Checkers
-
-Everything started with **BB-Zero for Spanish Checkers** ([view original repository](https://github.com/Coconut3600/BB-Zero)). Even though the engine has now expanded into a multi-game platform, **Spanish Checkers remains my favorite game and the project's #1 priority**, keeping the original mission alive: challenging and defeating **Profound**.
+Once training is completed, I plan to release a simple standalone program so anyone can play directly against the trained neural networks.
 
 ---
 
-## Architecture: The "Console" (Family 19)
+## Origin & Top Priority: Spanish Checkers
 
-Instead of rewriting the engine for every game, BB-Zero separates the core search and training pipeline from each game's specific rules ("cartridges"):
-
-* **Hybrid C++ / Python Core:** High-speed C++ bitboard self-play generation paired with GPU training (FP16).
-* **Persistent `tt3` Tree (SoA):** A custom memory layout inspired by *Structure of Arrays* that recycles memory and scales to **512+ concurrent workers** on a standard gaming laptop (RTX 4060, 16 GB RAM).
-* **Dual Neural Network Sizes:** **Small (6×128)** for high-volume game generation and fast validation, and **Large (10×192)** for maximum playing strength.
-* **24/7 Continuous Training:** Automated sliding-window training cycles with periodic backups and seamless pause/resume support.
+This project started with **BB-Zero for Spanish Checkers** ([view original repository](https://github.com/Coconut3600/BB-Zero)). Although I have expanded the same training pipeline to support multiple games, **Spanish Checkers remains my favorite game and my #1 priority**, with the main goal still being to challenge and defeat **Profound**.
 
 ---
 
-## Cartridge Catalog & Target Rivals
+## How It Works
 
-| Cartridge | Game | Board / Policy | Target Rival |
-| :--- | :--- | :--- | :--- |
-| `chess` | **Chess** | 8×8 | **Stockfish** |
-| `damas_esp` | **Spanish Checkers** *(Priority)* | 8×8 · Pol 1024 | **Profound** |
-| `dam_intern` | **International Draughts (FMJD)** | 10×10 · Pol 2500 | **Scan** |
-| `dam_inglesas` | **English Checkers** | 8×8 · Pol 1024 | **KingsRow / Cake** |
-| `damas_inv` | **Inverse Spanish Checkers** | 8×8 · Pol 1024 | **Torquemada / Adameuqrot** |
-| `othello` | **Othello / Reversi** | 8×8 · Pol 65 | **EDAX** |
-| `connect4` | **Connect 4** | 6×7 · Pol 7 | **Velena** |
+Instead of building a new engine from scratch for each game, BB-Zero reuses the same core search and training pipeline while swapping only the game-specific rules:
+
+* **Hybrid C++ / Python Engine:** Fast C++ bitboard self-play generation paired with GPU training (FP16).
+* **Persistent `tt3` Search Tree (SoA):** A custom memory layout inspired by *Structure of Arrays* that recycles memory and scales to **512+ concurrent workers** on an RTX 4060 (16 GB RAM).
+* **Two Network Sizes:** **Small (6×128)** for high-volume self-play and fast testing, and **Large (10×192)** for maximum playing strength.
+* **Long-Term Self-Play:** Automated sliding-window training cycles designed to run 24/7 for weeks with automatic backups.
 
 ---
 
-## Console Preview (GUI)
+## Supported Games & Target Engines
+
+| Game | Board / Policy | Target Engine |
+| :--- | :--- | :--- |
+| **Chess** | 8×8 | **Stockfish** |
+| **Spanish Checkers** *(Priority)* | 8×8 · Pol 1024 | **Profound** |
+| **International Draughts (FMJD)** | 10×10 · Pol 2500 | **Scan** |
+| **English Checkers** | 8×8 · Pol 1024 | **KingsRow / Cake** |
+| **Inverse Spanish Checkers** | 8×8 · Pol 1024 | **Torquemada / Adameuqrot** |
+| **Othello / Reversi** | 8×8 · Pol 65 | **EDAX** |
+| **Connect 4** | 6×7 · Pol 7 | **Velena** |
+
+---
+
+## GUI Previews
 
 ### Chess
 ![BB-Zero Chess](images/chess.png)
@@ -52,7 +54,7 @@ Instead of rewriting the engine for every game, BB-Zero separates the core searc
 
 ## Status & Release Plan
 
-The complete pipeline (universal GUI, C++ core, and continuous training scripts) is now operational. As training cycles conclude for each cartridge, benchmark match results against target engines and trained neural networks will be published here.
+The multi-game training pipeline is ready and running. As each neural network finishes its training cycles, I will publish match results against the target engines and release a simple program with the trained models included so anyone can play against them.
 
 **Author:** Alberto Cervantes  
-**Keywords:** AlphaZero, Chess, Stockfish, Spanish Checkers, International Draughts, Othello, Connect 4, MCTS, PUCT, Reinforcement Learning, Neural Networks, C++, Python.
+**Keywords:** AlphaZero, Chess, Stockfish, Spanish Checkers, International Draughts, English Checkers, Othello, Connect 4, MCTS, PUCT, Reinforcement Learning, Neural Networks, C++, Python.
