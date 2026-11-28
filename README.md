@@ -42,14 +42,13 @@ Instead of building a new engine from scratch for each game, BB-Zero reuses the 
 ## GUI Previews
 
 ### Chess
-![BB-Zero Chess](images/chess.png)
+![BB-Zero Chess](chess.png)
 
 ### International Draughts (10×10)
-![BB-Zero International Draughts](images/damas_internacionales.png)
+![BB-Zero International Draughts](dinter.png)
 
 ### Othello / Reversi
-![BB-Zero Othello](images/othello.png)
-
+![BB-Zero Othello](reversi.png)
 ---
 
 ## Status & Release Plan
