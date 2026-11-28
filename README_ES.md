@@ -1,4 +1,4 @@
-# BB-Zero: Chess AlphaZero & Others
+# BB-Zero: Chess AlphaZero y otros
 
 **BB-Zero** es un motor multijuego estilo AlphaZero construido sobre un mismo *pipeline* de aprendizaje por refuerzo puro (PUCT, MCTS, ruido de Dirichlet y *self-play* sin heurísticas).
 
