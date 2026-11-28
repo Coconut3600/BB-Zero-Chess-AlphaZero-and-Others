@@ -19,7 +19,7 @@ This project started with **BB-Zero for Spanish Checkers** ([view original repos
 Instead of building a new engine from scratch for each game, BB-Zero reuses the same core search and training pipeline while swapping only the game-specific rules:
 
 * **Hybrid C++ / Python Engine:** Fast C++ bitboard self-play generation paired with GPU training (FP16).
-* **Persistent `tt3` Search Tree (SoA):** A custom memory layout inspired by *Structure of Arrays* that recycles memory and scales to **512+ concurrent workers** on an RTX 4060 (16 GB RAM).
+* **Persistent `tt3` Search Tree:** A custom memory architecture developed independently (similar to *Structure of Arrays*) that recycles memory and scales to **512+ concurrent workers** on an RTX 4060 (16 GB RAM).
 * **Two Network Sizes:** **Small (6×128)** for high-volume self-play and fast testing, and **Large (10×192)** for maximum playing strength.
 * **Long-Term Self-Play:** Automated sliding-window training cycles designed to run 24/7 for weeks with automatic backups.
 
